@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support | Formal Wise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<style>.page{max-width:680px;margin:0 auto}.page h1{font-family:var(--display);font-weight:500;font-size:40px;line-height:1.1;margin:18px 0 12px}.page h2{font-family:var(--display);font-weight:600;font-size:22px;margin:32px 0 6px}.page p,.page li{line-height:1.65;color:var(--muted)}.page b{color:var(--ink)}.page a{color:var(--ink);font-weight:600}.page li{margin:6px 0}.page a.tm{text-decoration:none;color:var(--muted)}.page form{margin-top:14px}.foot{margin-top:40px;display:flex;gap:20px}</style>
+</head>
+<body><div class="wrap"><main class="page">
+<a class="tm" href="./">FORMAL WISE</a>
+<h1>Support</h1>
+<p>Need help with the Formal Wise app or your trip? Check the quick answers, or send us a message.</p>
+<h2>My access code doesn’t work</h2><p>Check it with your trip planner. If you got a new phone, ask them to tap <b>Reset sign-in</b> next to your name, then enter the same code again.</p>
+<h2>I’m a planner and didn’t get my sign-in code</h2><p>Check spam, and make sure you’re using the email Formal Wise has on file.</p>
+<h2>I want my information deleted</h2><p>In the app, open <b>Info</b>, scroll to <b>Account</b> and tap <b>Delete my account</b>. If you’re someone’s date or emergency contact, use the form below.</p>
+<h2>Contact us</h2>
+<form class="card" id="sf" action="https://formspree.io/f/mbgdaelb" method="POST">
+<input type="hidden" name="_subject" value="Formal Wise App Support">
+<div class="field"><label for="name">Name</label><input id="name" name="Name" class="input" required autocomplete="name"></div>
+<div class="field"><label for="email">Email</label><input id="email" type="email" name="Email" class="input" required autocomplete="email"></div>
+<div class="field"><label for="topic">Topic</label><select id="topic" name="Topic" class="input" required><option>App help</option><option>Delete or correct my information</option><option>Report a problem or someone’s behavior</option><option>Something else</option></select></div>
+<div class="field"><label for="msg">Message</label><textarea id="msg" name="Message" class="input" rows="6" required></textarea></div>
+<button class="btn" type="submit">Send message</button><div id="sm" role="status" class="info" hidden></div></form>
+<script>
+document.getElementById('sf').addEventListener('submit',async function(e){e.preventDefault();var f=this,b=f.querySelector('button'),m=document.getElementById('sm');b.disabled=true;
+try{var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;f.reset();m.textContent='Message sent. We’ll get back to you by email.'}
+catch(x){m.textContent='That didn’t send. Check your connection and try again.'}m.hidden=false;b.disabled=false});
+</script>
+<div class="foot"><a href="./">Planner sign in</a><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a></div>
+</main></div></body></html>
